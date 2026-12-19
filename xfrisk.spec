@@ -1,7 +1,7 @@
 Summary: A multi-user network version of the classic "Risk"
 Name: xfrisk
 Version: 1.2
-Release: 13
+Release: 14
 Group: Games/Strategy
 Source: http://www.iki.fi/morphy/xfrisk/XFrisk-%{version}.tar.gz
 Patch0: XFrisk-mdk.patch
@@ -21,8 +21,8 @@ XFrisk a multi-user network version of the classic "Risk"
 
 %prep
 %setup -qn XFrisk
-%patch0 -p1 -b .mdk
-%patch1 -p0 -b .str
+%patch 0 -p1 -b .mdk
+%patch 1 -p0 -b .str
 
 %build
 make PREFIX=%{_prefix} CC="gcc %{optflags}" LDFLAGS="%{?ldflags}"
